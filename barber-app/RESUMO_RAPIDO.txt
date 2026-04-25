@@ -1,0 +1,64 @@
+═══════════════════════════════════════════════════════════════
+🚀 RESUMO RÁPIDO - Deploy Docker + Railway
+═══════════════════════════════════════════════════════════════
+
+📦 NO SEU COMPUTADOR (Terminal):
+═══════════════════════════════════════════════════════════════
+
+1. cd barber-app
+
+2. docker build -t barber-app:latest .
+   (Aguarde 3-5 min)
+
+3. docker login
+   (Digite username e password do Docker Hub)
+
+4. docker tag barber-app:latest SEU-USERNAME/barber-app:latest
+   (Substitua SEU-USERNAME!)
+
+5. docker push SEU-USERNAME/barber-app:latest
+   (Aguarde 2-3 min)
+
+═══════════════════════════════════════════════════════════════
+
+🚂 NO RAILWAY (Browser):
+═══════════════════════════════════════════════════════════════
+
+1. Settings → Connect Image
+   Digite: SEU-USERNAME/barber-app:latest
+
+2. Variables → Adicione 5 variáveis:
+   - DATABASE_URL
+   - DATABASE_USERNAME
+   - DATABASE_PASSWORD
+   - JWT_SECRET
+   - JWT_EXPIRATION
+   
+   ⚠️ NÃO adicione PORT!
+
+3. Deployments → Aguarde deploy (1-2 min)
+
+4. Settings → Networking → Generate Domain
+
+5. Teste: https://SUA-URL.up.railway.app/api/swagger-ui.html
+
+═══════════════════════════════════════════════════════════════
+
+✅ PRONTO! API NO AR! 🎉
+═══════════════════════════════════════════════════════════════
+
+📱 Atualize Flutter:
+mobile-flutter/lib/services/api_service.dart
+baseUrl = 'https://SUA-URL.up.railway.app/api'
+
+═══════════════════════════════════════════════════════════════
+
+🔄 ATUALIZAÇÕES FUTURAS:
+═══════════════════════════════════════════════════════════════
+
+docker build -t barber-app:latest .
+docker tag barber-app:latest SEU-USERNAME/barber-app:latest
+docker push SEU-USERNAME/barber-app:latest
+Railway → Deployments → Redeploy
+
+═══════════════════════════════════════════════════════════════

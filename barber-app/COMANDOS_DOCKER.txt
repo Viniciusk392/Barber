@@ -1,0 +1,133 @@
+═══════════════════════════════════════════════════════════════
+🐳 COMANDOS DOCKER - COPIE E COLE
+═══════════════════════════════════════════════════════════════
+
+📍 PASSO 1: CONSTRUIR IMAGEM
+═══════════════════════════════════════════════════════════════
+
+cd barber-app
+docker build -t barber-app:latest .
+
+Aguarde 3-5 minutos...
+
+═══════════════════════════════════════════════════════════════
+
+📍 PASSO 2: TESTAR LOCALMENTE (Opcional)
+═══════════════════════════════════════════════════════════════
+
+docker run -p 8080:8080 \
+  -e DATABASE_URL=jdbc:postgresql://aws-1-sa-east-1.pooler.supabase.com:6543/postgres \
+  -e DATABASE_USERNAME=postgres.kmocrclrctgipgudthfd \
+  -e DATABASE_PASSWORD=9y0N0fiOnvVWOwVd \
+  -e JWT_SECRET=barber-app-secret-key-production-2024-railway \
+  -e JWT_EXPIRATION=86400000 \
+  barber-app:latest
+
+Teste: http://localhost:8080/api/swagger-ui.html
+Parar: Ctrl+C
+
+═══════════════════════════════════════════════════════════════
+
+📍 PASSO 3: LOGIN NO DOCKER HUB
+═══════════════════════════════════════════════════════════════
+
+docker login
+
+Digite seu username e password do Docker Hub
+
+═══════════════════════════════════════════════════════════════
+
+📍 PASSO 4: TAGUEAR IMAGEM
+═══════════════════════════════════════════════════════════════
+
+Substitua SEU-USERNAME pelo seu username do Docker Hub:
+
+docker tag barber-app:latest SEU-USERNAME/barber-app:latest
+
+Exemplo:
+docker tag barber-app:latest viniciusk/barber-app:latest
+
+═══════════════════════════════════════════════════════════════
+
+📍 PASSO 5: FAZER PUSH
+═══════════════════════════════════════════════════════════════
+
+docker push SEU-USERNAME/barber-app:latest
+
+Aguarde 2-3 minutos...
+
+═══════════════════════════════════════════════════════════════
+
+📍 PASSO 6: RAILWAY - CONNECT IMAGE
+═══════════════════════════════════════════════════════════════
+
+No Railway, clique em "Connect Image" e cole:
+
+SEU-USERNAME/barber-app:latest
+
+Exemplo:
+viniciusk/barber-app:latest
+
+═══════════════════════════════════════════════════════════════
+
+📍 PASSO 7: VARIÁVEIS DE AMBIENTE NO RAILWAY
+═══════════════════════════════════════════════════════════════
+
+Adicione no Railway (aba Variables):
+
+Name:  DATABASE_URL
+Value: jdbc:postgresql://aws-1-sa-east-1.pooler.supabase.com:6543/postgres
+
+Name:  DATABASE_USERNAME
+Value: postgres.kmocrclrctgipgudthfd
+
+Name:  DATABASE_PASSWORD
+Value: 9y0N0fiOnvVWOwVd
+
+Name:  JWT_SECRET
+Value: barber-app-secret-key-production-2024-railway
+
+Name:  JWT_EXPIRATION
+Value: 86400000
+
+⚠️ NÃO adicione PORT!
+
+═══════════════════════════════════════════════════════════════
+
+🔄 ATUALIZAÇÕES FUTURAS
+═══════════════════════════════════════════════════════════════
+
+Quando fizer mudanças no código:
+
+1. Reconstruir:
+cd barber-app
+docker build -t barber-app:latest .
+
+2. Taguear:
+docker tag barber-app:latest SEU-USERNAME/barber-app:latest
+
+3. Push:
+docker push SEU-USERNAME/barber-app:latest
+
+4. No Railway: Deployments → 3 pontinhos → Redeploy
+
+═══════════════════════════════════════════════════════════════
+
+✅ VERIFICAR IMAGENS LOCAIS
+═══════════════════════════════════════════════════════════════
+
+docker images
+
+Você deve ver:
+REPOSITORY              TAG       SIZE
+barber-app              latest    350MB
+SEU-USERNAME/barber-app latest    350MB
+
+═══════════════════════════════════════════════════════════════
+
+🗑️ LIMPAR IMAGENS ANTIGAS (Opcional)
+═══════════════════════════════════════════════════════════════
+
+docker image prune -a
+
+═══════════════════════════════════════════════════════════════

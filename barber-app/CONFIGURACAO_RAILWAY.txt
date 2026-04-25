@@ -1,0 +1,92 @@
+═══════════════════════════════════════════════════════════════
+🚂 CONFIGURAÇÃO RAILWAY - COPIE E COLE
+═══════════════════════════════════════════════════════════════
+
+📍 SETTINGS → SOURCE
+═══════════════════════════════════════════════════════════════
+Root Directory:
+barber-app
+
+═══════════════════════════════════════════════════════════════
+
+📍 SETTINGS → BUILD
+═══════════════════════════════════════════════════════════════
+Build Command:
+mvn clean package -DskipTests
+
+Start Command:
+java -Dserver.port=$PORT -jar target/barber-app-1.0.0.jar
+
+═══════════════════════════════════════════════════════════════
+
+📍 VARIABLES (Adicione uma por vez)
+═══════════════════════════════════════════════════════════════
+
+Variável 1:
+Name:  DATABASE_URL
+Value: jdbc:postgresql://aws-1-sa-east-1.pooler.supabase.com:6543/postgres
+
+Variável 2:
+Name:  DATABASE_USERNAME
+Value: postgres.kmocrclrctgipgudthfd
+
+Variável 3:
+Name:  DATABASE_PASSWORD
+Value: 9y0N0fiOnvVWOwVd
+
+Variável 4:
+Name:  JWT_SECRET
+Value: barber-app-secret-key-production-2024-railway
+
+Variável 5:
+Name:  JWT_EXPIRATION
+Value: 86400000
+
+Variável 6:
+Name:  JAVA_VERSION
+Value: 21
+
+Variável 7:
+Name:  NIXPACKS_JDK_VERSION
+Value: 21
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANTE: NÃO ADICIONE A VARIÁVEL "PORT"
+O Railway já fornece automaticamente!
+Se você já adicionou, DELETE ela!
+
+═══════════════════════════════════════════════════════════════
+
+✅ DEPOIS DE CONFIGURAR TUDO:
+
+1. Vá em Deployments
+2. Clique nos 3 pontinhos do último deploy
+3. Clique em "Redeploy"
+
+OU execute no terminal:
+
+cd barber-app
+git commit --allow-empty -m "Force redeploy"
+git push origin main
+
+═══════════════════════════════════════════════════════════════
+
+📊 LOGS DE SUCESSO (O que você deve ver):
+
+✓ Installing JDK 21
+✓ Installing Maven
+✓ Running: mvn clean package -DskipTests
+[INFO] BUILD SUCCESS
+✓ Starting: java -Dserver.port=$PORT -jar target/barber-app-1.0.0.jar
+Started BarberApplication in 8.5 seconds
+
+═══════════════════════════════════════════════════════════════
+
+🌐 DEPOIS DO DEPLOY:
+
+1. Settings → Networking → Generate Domain
+2. Copie a URL gerada
+3. Teste: https://SUA-URL.up.railway.app/api/swagger-ui.html
+
+═══════════════════════════════════════════════════════════════
