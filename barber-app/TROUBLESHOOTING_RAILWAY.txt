@@ -1,0 +1,128 @@
+═══════════════════════════════════════════════════════════════
+🔧 TROUBLESHOOTING - RAILWAY DEPLOYMENT
+═══════════════════════════════════════════════════════════════
+
+❌ ERRO: "Failed to build an image"
+═══════════════════════════════════════════════════════════════
+
+CAUSAS COMUNS:
+
+1. ❌ Build Command ou Start Command preenchidos manualmente
+   ✅ SOLUÇÃO: Deixe ambos VAZIOS no Railway Settings → Build
+   O Railway vai usar o nixpacks.json automaticamente
+
+2. ❌ Falta de memória durante o build
+   ✅ SOLUÇÃO: Adicione a variável:
+   Name: MAVEN_OPTS
+   Value: -Xmx1024m
+
+3. ❌ Versão do Java não especificada corretamente
+   ✅ SOLUÇÃO: Verifique se tem a variável:
+   Name: NIXPACKS_JDK_VERSION
+   Value: 21
+
+4. ❌ Root Directory incorreto
+   ✅ SOLUÇÃO: Settings → Source → Root Directory = barber-app
+
+5. ❌ Arquivo nixpacks.json não está sendo lido
+   ✅ SOLUÇÃO: Certifique-se que o arquivo está em barber-app/nixpacks.json
+
+═══════════════════════════════════════════════════════════════
+
+🔍 COMO VERIFICAR OS LOGS COMPLETOS
+═══════════════════════════════════════════════════════════════
+
+1. No Railway Dashboard, clique em "View logs"
+2. Procure por mensagens de erro específicas:
+
+ERRO: "OutOfMemoryError"
+→ Aumente MAVEN_OPTS para -Xmx1536m
+
+ERRO: "Could not find or load main class"
+→ Verifique se o JAR está sendo gerado corretamente
+→ Comando: mvn clean package -DskipTests
+
+ERRO: "Connection refused" ou "Connection timeout"
+→ Problema com DATABASE_URL
+→ Verifique se o Supabase está acessível
+
+ERRO: "ClassNotFoundException"
+→ Dependências não foram baixadas
+→ Limpe o cache e faça redeploy
+
+═══════════════════════════════════════════════════════════════
+
+✅ PASSO A PASSO PARA CORRIGIR
+═══════════════════════════════════════════════════════════════
+
+PASSO 1: Limpar configurações antigas
+1. Settings → Build
+2. Build Command: DELETE tudo, deixe VAZIO
+3. Start Command: DELETE tudo, deixe VAZIO
+4. Clique em "Save"
+
+PASSO 2: Verificar variáveis
+1. Settings → Variables
+2. DELETE a variável "PORT" se existir
+3. DELETE a variável "JAVA_VERSION" (não é necessária)
+4. Mantenha apenas:
+   - DATABASE_URL
+   - DATABASE_USERNAME
+   - DATABASE_PASSWORD
+   - JWT_SECRET
+   - JWT_EXPIRATION
+   - NIXPACKS_JDK_VERSION (valor: 21)
+   - MAVEN_OPTS (valor: -Xmx1024m)
+
+PASSO 3: Verificar Root Directory
+1. Settings → Source
+2. Root Directory: barber-app
+3. Clique em "Save"
+
+PASSO 4: Fazer commit das mudanças
+Execute no terminal:
+
+git add .
+git commit -m "Fix Railway deployment with nixpacks"
+git push origin main
+
+PASSO 5: Aguardar o deploy
+1. Vá em Deployments
+2. Aguarde o build completar
+3. Verifique os logs
+
+═══════════════════════════════════════════════════════════════
+
+🚀 SE AINDA NÃO FUNCIONAR
+═══════════════════════════════════════════════════════════════
+
+OPÇÃO 1: Aumentar limite de recursos
+Adicione mais variáveis de memória:
+
+Name: JAVA_TOOL_OPTIONS
+Value: -Xmx768m -Xms256m
+
+OPÇÃO 2: Simplificar o nixpacks.json
+Remova configurações extras e use apenas o básico
+
+OPÇÃO 3: Usar Dockerfile
+Se o nixpacks continuar falhando, podemos criar um Dockerfile
+
+OPÇÃO 4: Verificar plano do Railway
+O plano gratuito tem limites de:
+- 500 MB de RAM
+- 1 GB de disco
+- 500 horas/mês
+
+Se estiver excedendo, considere upgrade
+
+═══════════════════════════════════════════════════════════════
+
+📞 PRECISA DE MAIS AJUDA?
+═══════════════════════════════════════════════════════════════
+
+1. Copie os logs completos do erro
+2. Me envie para análise detalhada
+3. Posso criar um Dockerfile customizado se necessário
+
+═══════════════════════════════════════════════════════════════

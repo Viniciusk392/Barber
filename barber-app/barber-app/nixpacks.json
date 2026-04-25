@@ -4,10 +4,15 @@
       "nixPkgs": ["jdk21", "maven"]
     },
     "build": {
-      "cmds": ["mvn clean package -DskipTests"]
+      "cmds": [
+        "mvn clean package -DskipTests"
+      ]
     },
     "start": {
-      "cmd": "java -Dserver.port=$PORT -jar target/barber-app-1.0.0.jar"
+      "cmd": "java -Dserver.port=$PORT -Dspring.profiles.active=prod -jar target/barber-app-1.0.0.jar"
     }
+  },
+  "variables": {
+    "MAVEN_OPTS": "-Xmx512m"
   }
 }

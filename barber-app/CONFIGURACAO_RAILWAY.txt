@@ -11,11 +11,10 @@ barber-app
 
 📍 SETTINGS → BUILD
 ═══════════════════════════════════════════════════════════════
-Build Command:
-mvn clean package -DskipTests
+⚠️ DEIXE EM BRANCO! O Railway vai usar o nixpacks.json automaticamente
 
-Start Command:
-java -Dserver.port=$PORT -jar target/barber-app-1.0.0.jar
+Build Command: (deixe vazio)
+Start Command: (deixe vazio)
 
 ═══════════════════════════════════════════════════════════════
 
@@ -43,12 +42,12 @@ Name:  JWT_EXPIRATION
 Value: 86400000
 
 Variável 6:
-Name:  JAVA_VERSION
+Name:  NIXPACKS_JDK_VERSION
 Value: 21
 
 Variável 7:
-Name:  NIXPACKS_JDK_VERSION
-Value: 21
+Name:  MAVEN_OPTS
+Value: -Xmx1024m
 
 ═══════════════════════════════════════════════════════════════
 
@@ -58,16 +57,28 @@ Se você já adicionou, DELETE ela!
 
 ═══════════════════════════════════════════════════════════════
 
+🔧 CHECKLIST ANTES DE FAZER REDEPLOY:
+
+1. ✅ Root Directory = barber-app
+2. ✅ Build Command = VAZIO (deixe em branco)
+3. ✅ Start Command = VAZIO (deixe em branco)
+4. ✅ Todas as 7 variáveis adicionadas
+5. ✅ Variável PORT NÃO existe (delete se existir)
+6. ✅ Arquivo nixpacks.json está na pasta barber-app
+
+═══════════════════════════════════════════════════════════════
+
 ✅ DEPOIS DE CONFIGURAR TUDO:
 
+OPÇÃO 1 - Via Railway Dashboard:
 1. Vá em Deployments
 2. Clique nos 3 pontinhos do último deploy
 3. Clique em "Redeploy"
 
-OU execute no terminal:
-
+OPÇÃO 2 - Via Git (RECOMENDADO):
 cd barber-app
-git commit --allow-empty -m "Force redeploy"
+git add .
+git commit -m "Fix Railway deployment configuration"
 git push origin main
 
 ═══════════════════════════════════════════════════════════════
@@ -78,7 +89,16 @@ git push origin main
 ✓ Installing Maven
 ✓ Running: mvn clean package -DskipTests
 [INFO] BUILD SUCCESS
+[INFO] Total time: XX s
 ✓ Starting: java -Dserver.port=$PORT -jar target/barber-app-1.0.0.jar
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
 Started BarberApplication in 8.5 seconds
 
 ═══════════════════════════════════════════════════════════════
@@ -88,5 +108,19 @@ Started BarberApplication in 8.5 seconds
 1. Settings → Networking → Generate Domain
 2. Copie a URL gerada
 3. Teste: https://SUA-URL.up.railway.app/api/swagger-ui.html
+
+═══════════════════════════════════════════════════════════════
+
+🐛 SE AINDA DER ERRO:
+
+1. Verifique os logs completos em "View logs"
+2. Procure por:
+   - "OutOfMemoryError" → Aumente MAVEN_OPTS
+   - "Connection refused" → Verifique DATABASE_URL
+   - "ClassNotFoundException" → Problema no build do Maven
+   
+3. Se precisar de mais memória, adicione:
+   Name: JAVA_TOOL_OPTIONS
+   Value: -Xmx512m -Xms256m
 
 ═══════════════════════════════════════════════════════════════
